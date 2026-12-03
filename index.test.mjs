@@ -64,6 +64,20 @@ describe("@rome-protocol/registry — consumer API over the public data", () => 
     expect(live(200010).map((v) => [v.version, v.address])).toEqual([["13.0.0", "0x0063df044995e6d2f24baea4e9d369babb1ad7bf"]]);
   });
 
+  it("Rubicon's token list carries the bridged tokens with their mints", () => {
+    const by = Object.fromEntries(getTokens(7531).map((t) => [t.address, t]));
+    const rows = [
+      ["0xaf4ac016cdf224c1eaea201de449f07868ab5674", "SOL", "So11111111111111111111111111111111111111112", 9],
+      ["0x5b1f20b75171453bf3b9c4b1f92bda01028993ec", "ETH", "H1hGh7Z3b1GVPuSGSdh4zgN1KasYzyXB6kZyybBH7Zk1", 9],
+      ["0x2449afbe34f5447627b3e289485b4b7ac10b4a10", "OKB", "7wmuRtL5kGHX3ENvP3nrhKq5ZVLL8EE6RU4kkZDy7YwV", 9],
+      ["0x45a4993c941d1302b353dbd665b4bd781c1565bc", "USDT", "EdYgM2ApmM3tWGmaBLVPaYYRjE3JGYemXapHj2vynZEV", 6],
+      ["0x2fd37729658c2220c76986de8444378408fc89bb", "WBTC", "BBaTaSCZGvjDd9QfUVxZQJ7Kgs8u4nvKs9CYRwQWu1w4", 8],
+    ];
+    for (const [address, symbol, mintId, decimals] of rows) {
+      expect(by[address]).toMatchObject({ symbol, mintId, decimals, kind: "spl_wrapper" });
+    }
+  });
+
   it("Rubicon's bridge does not carry the empty Ethereum Wormhole address", () => {
     // 0x3ee1...c283 has no code on Ethereum; ETH sent there is lost.
     expect(getBridge(7531).sourceEvm).not.toHaveProperty("wormholeTokenBridge");
