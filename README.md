@@ -7,7 +7,7 @@
 - **Atomic CPI access** — Solidity calls any Solana program directly (SPL Token, Meteora, …) inside one atomic transaction.
 - **App Sovereignty** — each app runs its own EVM chain with a custom gas token and captures its own fee revenue.
 
-Public chain metadata for [Rome](https://github.com/rome-protocol) — the canonical, machine-readable source for chain ids, RPC URLs, contract addresses, token catalogs, oracle feeds, Address Lookup Tables, app deployments, and Solana program ids. **Read it instead of hardcoding these values** in your app; they drift across deploys.
+Public chain metadata for [Rome](https://github.com/rome-protocol) — the canonical, machine-readable source for chain ids, RPC URLs, contract addresses, token catalogs, oracle feeds, app deployments, and Solana program ids. **Read it instead of hardcoding these values** in your app; they drift across deploys.
 
 This package is a **generated, read-only projection** of Rome's registry — every field is public-safe by construction (an allowlist generator emits only what's meant to be public, substitutes internal endpoints for their public equivalents, and default-denies everything else). Do not hand-edit; changes come from the generator.
 
@@ -16,7 +16,7 @@ This package is a **generated, read-only projection** of Rome's registry — eve
 Consume this repo directly, pinned to a release tag (or a commit SHA):
 
 ```
-npm install github:rome-protocol/rome-registry#v0.3.0
+npm install github:rome-protocol/rome-registry#v0.4.0
 ```
 
 The package name stays `@rome-protocol/registry`, so imports are unchanged. Your lockfile pins the resolved commit; upgrade by bumping the tag. Release tags here are immutable.
@@ -24,7 +24,7 @@ The package name stays `@rome-protocol/registry`, so imports are unchanged. Your
 For runtime fetch (browser, no install) use the jsDelivr CDN:
 
 ```
-https://cdn.jsdelivr.net/gh/rome-protocol/rome-registry@v0.3.0/chains/200010-hadrian/chain.json
+https://cdn.jsdelivr.net/gh/rome-protocol/rome-registry@v0.4.0/chains/200010-hadrian/chain.json
 ```
 
 The repo is the canonical channel; an npm-registry publish may follow later.
@@ -57,7 +57,6 @@ const programs = getPrograms("devnet");     // name → Solana program id
 | `getContracts(chainId)` | deployed contracts + live addresses |
 | `getOracle(chainId)` | oracle factory + feed addresses |
 | `getBridge(chainId)` | bridge wiring (CCTP / Wormhole) |
-| `getAlts(chainId)` | persistent Address Lookup Tables |
 | `getCompoundDeployment(chainId)` / `getAaveDeployment(chainId)` / `getAgglayerDeployment(chainId)` | per-app deployment config. The AggLayer entry is Rome's own test AggLayer on Sepolia ("stage1-own-agglayer"), not Polygon's Cardona |
 | `getPrograms(network)` | Solana program ids (`"mainnet"` / `"devnet"`) |
 | `getLstMints()` | liquid-staking-token mint catalog |

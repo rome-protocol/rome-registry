@@ -10,6 +10,7 @@ import {
   getBridge,
   getAgglayerDeployment,
 } from "./index.mjs";
+import * as registry from "./index.mjs";
 
 describe("@rome-protocol/registry — consumer API over the public data", () => {
   it("listChains returns exactly the published showcase chains (Hadrian, Martius, Rubicon)", () => {
@@ -118,5 +119,9 @@ describe("@rome-protocol/registry — consumer API over the public data", () => 
 
   it("getAgglayerDeployment of an unpublished chain returns null", () => {
     expect(getAgglayerDeployment(999999)).toBeNull();
+  });
+
+  it("no longer exports getAlts (address lookup tables are not used)", () => {
+    expect("getAlts" in registry).toBe(false);
   });
 });

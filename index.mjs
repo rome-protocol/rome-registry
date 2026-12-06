@@ -40,7 +40,6 @@ export const getTokens = perChain("tokens.json");
 export const getContracts = perChain("contracts.json");
 export const getOracle = perChain("oracle.json");
 export const getBridge = perChain("bridge.json");
-export const getAlts = perChain("alts.json");
 
 const perApp = (proto) => (chainId) => {
   const s = slugOf(chainId);
