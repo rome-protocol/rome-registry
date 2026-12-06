@@ -1,7 +1,7 @@
 {
   "name": "@rome-protocol/registry",
-  "version": "0.3.0",
-  "description": "Public Rome chain metadata — chains, tokens, contracts, oracle feeds, ALTs, app deployments, and Solana program ids. A read-only, generated projection of Rome's canonical registry.",
+  "version": "0.4.0",
+  "description": "Public Rome chain metadata — chains, tokens, contracts, oracle feeds, app deployments, and Solana program ids. A read-only, generated projection of Rome's canonical registry.",
   "type": "module",
   "main": "index.mjs",
   "exports": {
